@@ -178,7 +178,7 @@ def export_pdf(file_path: str | Path) -> Path:
 
     elements.append(
         Paragraph(
-            f"<b>Dataset:</b> {file_path.name}",
+            f"<b>Dataset:</b> {Path(file_path).name}",
             normal_style
         )
     )
