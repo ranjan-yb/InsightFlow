@@ -3,7 +3,7 @@ from pathlib import Path
 
 import pandas as pd
 
-from app.services.quality_service import read_dataset
+from app.services.csv_service import read_dataset
 from app.services.analytics_service import get_dataset_overview
 
 
@@ -27,7 +27,7 @@ REPORT_DIR = Path("reports")
 REPORT_DIR.mkdir(parents=True, exist_ok=True)
 
 
-def export_excel(file_path: Path) -> Path:
+def export_excel(file_path: str | Path) -> Path:
     """
     Export dataset analysis and data into an Excel workbook.
     """
@@ -124,7 +124,7 @@ def export_excel(file_path: Path) -> Path:
     return output_path
 
 
-def export_pdf(file_path: Path) -> Path:
+def export_pdf(file_path: str | Path) -> Path:
     """
     Generate a professional PDF analytics report.
     """

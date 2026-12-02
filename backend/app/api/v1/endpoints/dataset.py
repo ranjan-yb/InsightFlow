@@ -613,6 +613,7 @@ def get_analytics_dashboard(
 
 
 
+
 @router.get("/{dataset_id}/export/excel")
 def download_excel_report(
     dataset_id: int,
@@ -630,11 +631,10 @@ def download_excel_report(
             detail="Dataset not found"
         )
 
-    file_path = Path(
-        dataset.cleaned_file_path or dataset.file_path
-    )
+    # R2 object key, NOT a local filesystem path
+    file_path = dataset.cleaned_file_path or dataset.file_path
 
-    if not file_path.is_file():
+    if not file_path:
         raise HTTPException(
             status_code=404,
             detail="Dataset file not found"
@@ -673,11 +673,10 @@ def download_pdf_report(
             detail="Dataset not found"
         )
 
-    file_path = Path(
-        dataset.cleaned_file_path or dataset.file_path
-    )
+    # R2 object key, NOT a local filesystem path
+    file_path = dataset.cleaned_file_path or dataset.file_path
 
-    if not file_path.is_file():
+    if not file_path:
         raise HTTPException(
             status_code=404,
             detail="Dataset file not found"
